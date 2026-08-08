@@ -85,6 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Lovable" },
       {
+        name: "google-site-verification",
+        content: "vnyF698rJyoI-RkZZZpd411E4d7RP8N4hUQUaTIZfGo",
+      },
+      {
         property: "og:title",
         content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia",
       },
