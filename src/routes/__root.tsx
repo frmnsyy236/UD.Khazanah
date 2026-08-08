@@ -78,17 +78,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia" },
-      { name: "description", content: "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia." },
+      {
+        name: "description",
+        content:
+          "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia" },
-      { property: "og:description", content: "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia." },
+      {
+        property: "og:title",
+        content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia",
+      },
+      {
+        property: "og:description",
+        content:
+          "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia" },
-      { name: "twitter:description", content: "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ff4132c6b1fc637a47cf22b15d290dc9/id-preview-73f6ec92--431de614-e2a2-42ec-9fad-1a363d31aa77.lovable.app-1786082367272.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ff4132c6b1fc637a47cf22b15d290dc9/id-preview-73f6ec92--431de614-e2a2-42ec-9fad-1a363d31aa77.lovable.app-1786082367272.png" },
+      {
+        name: "twitter:title",
+        content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ff4132c6b1fc637a47cf22b15d290dc9/id-preview-73f6ec92--431de614-e2a2-42ec-9fad-1a363d31aa77.lovable.app-1786082367272.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ff4132c6b1fc637a47cf22b15d290dc9/id-preview-73f6ec92--431de614-e2a2-42ec-9fad-1a363d31aa77.lovable.app-1786082367272.png",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -101,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/Ud-khanzah.jpg", type: "image/jpg" },
     ],
   }),
   shellComponent: RootShell,

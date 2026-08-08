@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -32,7 +33,10 @@ export const Route = createFileRoute("/")({
         content:
           "Distributor herbal berkualitas: madu, habbatussauda, sari kurma, minyak zaitun. Harga grosir untuk pembelian eceran hingga partai besar se-Indonesia.",
       },
-      { property: "og:title", content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia" },
+      {
+        property: "og:title",
+        content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia",
+      },
       {
         property: "og:description",
         content:
@@ -47,34 +51,86 @@ export const Route = createFileRoute("/")({
 
 const trust = [
   "Produk Berkualitas",
-  "Harga Grosir",
-  "Stok Selalu Tersedia",
-  "Pengiriman Seluruh Indonesia",
+  // "Harga Grosir",
+  // "Stok Selalu Tersedia",
+  // "Pengiriman Seluruh Indonesia",
 ];
 
 const categories = [
+  { name: "Minyak Zaitun", icon: Droplets },
+  { name: "Herbal Kapsul", icon: Pill },
   { name: "Madu", icon: Droplets },
   { name: "Habbatussauda", icon: Sparkles },
   { name: "Sari Kurma", icon: Leaf },
-  { name: "Minyak Zaitun", icon: Droplets },
-  { name: "Herbal Kapsul", icon: Pill },
-  { name: "Paket Grosir", icon: Boxes },
+
+  // { name: "Paket Grosir", icon: Boxes },
 ];
 
 const products: Product[] = [
-  { name: "Madu Herbal Premium", price: "Rp 85.000", rating: 4.9, reviews: 312, initials: "MH" },
-  { name: "Habbatussauda", price: "Rp 65.000", rating: 4.8, reviews: 214, initials: "HB" },
-  { name: "Sari Kurma", price: "Rp 45.000", rating: 4.7, reviews: 178, initials: "SK" },
-  { name: "Minyak Zaitun", price: "Rp 95.000", rating: 4.9, reviews: 143, initials: "MZ" },
-  { name: "Herbal Kapsul", price: "Rp 55.000", rating: 4.6, reviews: 96, initials: "HK" },
-  { name: "Paket Grosir Hemat", price: "Rp 750.000", rating: 5.0, reviews: 64, initials: "PG" },
+  {
+    name: "KAPSUL IKAN GABUS",
+    category: "Herbal Kapsul",
+    price: "Rp 85.000",
+    rating: 4.9,
+    reviews: 312,
+    initials: "MH",
+    image: "/product/ikan-gabus.jpg",
+  },
+  {
+    name: "KAPSUL HABBASYIFA",
+    category: "Herbal Kapsul",
+    price: "Rp 65.000",
+    rating: 4.8,
+    reviews: 214,
+    initials: "HB",
+    image: "/product/habbasyifa-kapsul.jpg",
+  },
+  {
+    name: "OLIVE OIL",
+    category: "Minyak Zaitun",
+    price: "Rp 45.000",
+    rating: 4.7,
+    reviews: 178,
+    initials: "SK",
+    image: "/product/Olive oil 350.jpg",
+  },
+  {
+    name: "HABBASYI OIL ZAITUN",
+    category: "Minyak Zaitun",
+    price: "Rp 95.000",
+    rating: 4.9,
+    reviews: 143,
+    initials: "MZ",
+    image: "/product/Habbasyi-oil.jpg",
+  },
+  {
+    name: "Herbal Kapsul",
+    category: "Herbal Kapsul",
+    price: "Rp 55.000",
+    rating: 4.6,
+    reviews: 96,
+    initials: "HK",
+    image: "/product/sigurah-kapsul.jpg",
+  },
 ];
 
 const whyUs = [
-  { title: "Kualitas Terpercaya", icon: ShieldCheck, text: "Produk terkurasi dari mitra produsen terpercaya." },
-  { title: "Harga Kompetitif", icon: Tags, text: "Skema harga bertingkat untuk eceran hingga distributor." },
-  { title: "Packing Aman", icon: Package, text: "Pengemasan berlapis agar produk tiba dalam kondisi baik." },
-  { title: "Pengiriman Cepat", icon: Truck, text: "Pesanan diproses di hari yang sama pada jam kerja." },
+  {
+    title: "Kualitas Terpercaya",
+    icon: ShieldCheck,
+    text: "Produk terkurasi dari mitra produsen terpercaya.",
+  },
+  // { title: "Harga Kompetitif", icon: Tags, text: "Skema harga bertingkat untuk eceran hingga distributor." },
+  {
+    title: "Packing Aman",
+    icon: Package,
+    text: "Pengemasan berlapis agar produk tiba dalam kondisi baik.",
+  },
+  {
+    title: "Pengiriman Cepat",
+    icon: Truck,
+    text: "Pesanan diproses di hari yang sama pada jam kerja.",
+  },
 ];
 
 const testimonials = [
@@ -96,6 +152,13 @@ const testimonials = [
 ];
 
 function Index() {
+  const [selectedCategory, setSelectedCategory] = useState("Semua");
+
+  const filteredProducts =
+    selectedCategory === "Semua"
+      ? products
+      : products.filter((product) => product.category === selectedCategory);
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <Navbar />
@@ -115,10 +178,10 @@ function Index() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
                 <Leaf className="h-3.5 w-3.5" />
-                Distributor & Supplier Herbal Indonesia
+                Herbal Indonesia
               </span>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl lg:text-[3.4rem]">
-                Distributor Herbal Berkualitas untuk Kebutuhan Anda
+                Herbal Berkualitas untuk Kebutuhan Anda
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
                 Produk herbal pilihan dengan harga kompetitif untuk pembelian eceran hingga partai
@@ -130,9 +193,9 @@ function Index() {
                     Lihat Produk <ArrowRight />
                   </a>
                 </Button>
-                <Button variant="outlineBrand" size="xl" asChild>
+                {/* <Button variant="outlineBrand" size="xl" asChild>
                   <a href="#grosir">Lihat Paket Grosir</a>
-                </Button>
+                </Button> */}
               </div>
             </div>
 
@@ -149,7 +212,6 @@ function Index() {
             </div>
           </div>
         </section>
-
         {/* TRUST BAR */}
         <section className="border-y border-border bg-brand-tint">
           <div className="mx-auto grid max-w-6xl gap-4 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -162,29 +224,35 @@ function Index() {
           </div>
         </section>
 
-        {/* KATEGORI */}
         <section id="grosir" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <SectionHeading
             eyebrow="Kategori"
             title="Pilih kategori produk herbal"
             subtitle="Katalog lengkap untuk kebutuhan konsumsi pribadi maupun stok penjualan."
           />
+
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {categories.map(({ name, icon: Icon }) => (
-              <a
+              <button
                 key={name}
-                href="#produk"
+                onClick={() => {
+                  setSelectedCategory(name);
+
+                  document.getElementById("produk")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
                 className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-card px-3 py-6 text-center transition-colors hover:border-primary/40 hover:bg-secondary"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-primary transition-colors group-hover:bg-background">
                   <Icon className="h-5 w-5" />
                 </span>
+
                 <span className="text-sm font-medium">{name}</span>
-              </a>
+              </button>
             ))}
           </div>
         </section>
-
         {/* PRODUK TERLARIS */}
         <section id="produk" className="border-y border-border bg-muted/40">
           <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
@@ -194,14 +262,13 @@ function Index() {
               subtitle="Harga tertera adalah harga satuan. Harga grosir tersedia untuk pembelian dalam jumlah besar."
             />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((p) => (
+              {filteredProducts.map((p) => (
                 <ProductCard key={p.name} product={p} />
               ))}
             </div>
           </div>
         </section>
-
-        {/* GROSIR */}
+        {/* GROSIR
         <section className="bg-brand-deep text-primary-foreground">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-20 lg:grid-cols-2 lg:items-center">
             <div>
@@ -235,18 +302,20 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
-
+        </section> */}
         {/* WHY US */}
         <section id="tentang" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <SectionHeading
             eyebrow="Kenapa HerbaNusa"
-            title="Mitra suplai herbal yang profesional"
-            subtitle="Kami fokus pada konsistensi kualitas, kecepatan layanan, dan kemudahan bermitra."
+            title=" Herbal yang profesional"
+            subtitle="Kami fokus pada konsistensi kualitas, kecepatan layanan."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {whyUs.map(({ title, text, icon: Icon }) => (
-              <div key={title} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+              <div
+                key={title}
+                className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+              >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-primary">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -256,8 +325,7 @@ function Index() {
             ))}
           </div>
         </section>
-
-        {/* TESTIMONIAL */}
+        {/* TESTIMONIAL
         <section className="border-y border-border bg-muted/40">
           <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
             <SectionHeading eyebrow="Testimoni" title="Dipercaya mitra di berbagai kota" />
@@ -289,18 +357,29 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
-
+        </section> */}
         {/* CTA */}
         <section id="kontak" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <div className="rounded-3xl bg-accent px-6 py-12 text-center md:px-12">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-accent-foreground md:text-4xl">
               Butuh Bantuan Memilih Produk?
             </h2>
+
             <p className="mx-auto mt-3 max-w-xl text-accent-foreground/80">
               Hubungi tim kami untuk mendapatkan rekomendasi produk.
             </p>
-            <Button variant="hero" size="xl" className="mt-8">
+
+            <Button
+              variant="hero"
+              size="xl"
+              className="mt-8"
+              onClick={() =>
+                window.open(
+                  "https://wa.me/6282296623349?text=Halo%20kak%2C%20saya%20ingin%20mendapatkan%20rekomendasi%20produk.",
+                  "_blank",
+                )
+              }
+            >
               <MessageCircle />
               Chat WhatsApp
             </Button>
@@ -316,11 +395,10 @@ function Index() {
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-foreground text-primary">
                 <Leaf className="h-4 w-4" />
               </span>
-              HerbaNusa
+              UD.Khazanah
             </div>
             <p className="mt-4 max-w-xs text-sm text-primary-foreground/70">
-              Distributor dan supplier produk herbal Indonesia untuk kebutuhan eceran hingga partai
-              besar.
+              Produk herbal Indonesia untuk kebutuhan eceran hingga partai besar.
             </p>
             <div className="mt-5 flex gap-2">
               {[Instagram, Music2, MessageCircle].map((Icon, i) => (
@@ -336,13 +414,25 @@ function Index() {
             </div>
           </div>
 
-          <FooterCol title="Produk" items={["Madu", "Habbatussauda", "Sari Kurma", "Minyak Zaitun", "Herbal Kapsul"]} />
-          <FooterCol title="Grosir" items={["Paket Grosir", "Skema Harga", "Minta Penawaran", "Pengiriman Partai Besar"]} />
-          <FooterCol title="Bantuan & Kontak" items={["Cara Pemesanan", "Pengiriman", "WhatsApp: 0812-0000-0000", "halo@herbanusa.id"]} />
+          <FooterCol
+            title="Produk"
+            // items={["Madu", "Habbatussauda", "Sari Kurma", "Minyak Zaitun", "Herbal Kapsul"]}
+            items={["Herbal Kapsul"]}
+          />
+          {/* <FooterCol title="Grosir" items={["Paket Grosir", "Skema Harga", "Minta Penawaran", "Pengiriman Partai Besar"]} /> */}
+          <FooterCol
+            title="Bantuan & Kontak"
+            items={[
+              // "Cara Pemesanan",
+              // "Pengiriman",
+              "WhatsApp: 082296623349",
+              // "halo@herbanusa.id",
+            ]}
+          />
         </div>
         <div className="border-t border-primary-foreground/15">
           <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-primary-foreground/60">
-            © {new Date().getFullYear()} HerbaNusa. Produk herbal untuk menjaga kebugaran, bukan
+            © {new Date().getFullYear()} UD.Khazanah. Produk herbal untuk menjaga kebugaran, bukan
             pengganti pengobatan medis.
           </p>
         </div>

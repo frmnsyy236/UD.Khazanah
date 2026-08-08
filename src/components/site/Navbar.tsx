@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, Search, ShoppingCart, X, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoKhazanah from "@/assets/Ud.khanzah.jpg";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -17,22 +18,24 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-        <a href="#home" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Leaf className="h-4 w-4" />
-          </span>
-          UD.KHAZANAH
+        <a href="#home" className="flex items-center gap-2">
+          <img src={logoKhazanah} alt="Logo UD.KHAZANAH" className="h-10 w-10 object-contain" />
+
+          <span className="font-display font-extrabold">UD.KHAZANAH</span>
         </a>
 
-        <ul className="ml-2 hidden items-center gap-6 text-sm text-muted-foreground lg:flex">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a href={l.href} className="transition-colors hover:text-primary">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm text-black lg:flex">
+  {links.map((l) => (
+    <li key={l.label}>
+      <a
+        href={l.href}
+        className="whitespace-nowrap font-medium text-black transition-colors hover:text-primary"
+      >
+        {l.label}
+      </a>
+    </li>
+  ))}
+</ul>
 
         <div className="ml-auto flex items-center gap-1.5">
           {/* <Button variant="ghost" size="icon" aria-label="Cari produk" className="rounded-full">
