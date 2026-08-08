@@ -27,7 +27,7 @@ import heroImage from "@/assets/hero-herbal.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia" },
+      { title: "UD.Khazanah Produk Herbal Indonesia" },
       {
         name: "description",
         content:
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "HerbaNusa — Distributor & Supplier Produk Herbal Indonesia",
+        content: "UD.Khazanah Produk Herbal Indonesia",
       },
       {
         property: "og:description",
